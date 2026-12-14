@@ -1,0 +1,650 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080d18;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    background: #101a2d;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #263653;
+}
+
+.navbar h2 span {
+    color: #168cff;
+}
+
+.navbar .logo {
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.navbar .logo span,
+footer h2 span {
+    color: #168cff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #168cff;
+}
+
+.hero {
+    min-height: 380px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, #101d38, #080d18);
+}
+
+.tagline {
+    color: #168cff;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #b7c3d8;
+    line-height: 1.7;
+}
+
+.eyebrow {
+    color: #168cff;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin: 15px 0;
+}
+
+.hero-content h1 span {
+    color: #168cff;
+}
+
+.btn-primary {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 24px;
+    background: #087cf0;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background: #0061c5;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 24px;
+    background: #087cf0;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #0061c5;
+}
+
+.container {
+    padding: 50px 8%;
+}
+
+.container h2 {
+    margin-bottom: 20px;
+}
+
+#search {
+    width: 100%;
+    padding: 15px;
+    background: #111d32;
+    border: 1px solid #263653;
+    border-radius: 7px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.genres button {
+    background: #172640;
+    color: white;
+    border: 1px solid #304361;
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.genres button:hover {
+    background: #087cf0;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.game-card {
+    background: #111d32;
+    border: 1px solid #263653;
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    color: white;
+    transition: 0.2s;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    border-color: #168cff;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 20px;
+}
+
+.section-title h2 {
+    margin-top: 6px;
+}
+
+.muted {
+    color: #8999b2;
+}
+
+.genre-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.genre-btn {
+    background: #172640;
+    color: white;
+    border: 1px solid #304361;
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.genre-btn:hover,
+.genre-btn.active {
+    background: #087cf0;
+    border-color: #087cf0;
+}
+
+.search-box {
+    width: 100%;
+    padding: 15px;
+    background: #111d32;
+    border: 1px solid #263653;
+    border-radius: 7px;
+    color: white;
+    margin-bottom: 12px;
+}
+
+.engine-filter {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+    z-index: 5;
+}
+
+.engine-filter summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 15px;
+    background: #111d32;
+    border: 1px solid #263653;
+    border-radius: 7px;
+    color: white;
+    cursor: pointer;
+}
+
+.engine-filter summary::-webkit-details-marker {
+    display: none;
+}
+
+.engine-arrow {
+    color: #64b5ff;
+    font-size: 20px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.engine-filter[open] .engine-arrow {
+    transform: rotate(180deg);
+}
+
+.engine-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 100%;
+    display: grid;
+    gap: 4px;
+    padding: 8px;
+    background: #111d32;
+    border: 1px solid #263653;
+    border-radius: 7px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+
+.engine-option {
+    width: 100%;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #c2ccdc;
+    text-align: left;
+    padding: 11px 12px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.engine-option:hover,
+.engine-option.active {
+    background: #087cf0;
+    color: white;
+}
+
+.engine-tag {
+    display: inline-block;
+    margin: 0 0 10px;
+    color: #64b5ff;
+    background: #172d4c;
+    border-radius: 12px;
+    padding: 5px 8px;
+    font-size: 12px;
+}
+
+.game-cover {
+    position: relative;
+}
+
+.platform-tag {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    background: #087cf0;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.game-info {
+    padding: 18px;
+}
+
+.game-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+}
+
+.game-genres span {
+    background: #172d4c;
+    color: #64b5ff;
+    padding: 5px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.game-info p {
+    color: #9eacc2;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.view-details {
+    color: #168cff;
+    font-weight: bold;
+}
+
+.game-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 18px;
+}
+
+.card-content h3 {
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    color: #9eacc2;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.card-content span {
+    color: #168cff;
+}
+
+.detail-container {
+    padding: 40px 8%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.back {
+    color: #168cff;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+.detail-banner {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.detail-container h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.genre-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.genre-tags span {
+    background: #172d4c;
+    color: #64b5ff;
+    padding: 8px 14px;
+    border-radius: 20px;
+}
+
+.detail-box {
+    background: #111d32;
+    border: 1px solid #263653;
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.detail-box h2 {
+    margin-bottom: 15px;
+    color: #64b5ff;
+}
+
+.detail-box p {
+    color: #c2ccdc;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+.screenshots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.screenshots img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.download {
+    margin-bottom: 30px;
+}
+
+.comment-section {
+    margin-top: 0;
+}
+
+.comment-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.comment-heading h2 {
+    margin-bottom: 0;
+}
+
+.comment-count {
+    color: #8999b2;
+    font-size: 13px;
+}
+
+.comment-form {
+    display: grid;
+    gap: 10px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #263653;
+}
+
+.comment-form label {
+    color: #c2ccdc;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.comment-form input,
+.comment-form textarea {
+    width: 100%;
+    background: #0b1526;
+    color: white;
+    border: 1px solid #304361;
+    border-radius: 7px;
+    padding: 12px;
+    font: inherit;
+    resize: vertical;
+}
+
+.comment-form input:focus,
+.comment-form textarea:focus {
+    outline: none;
+    border-color: #168cff;
+}
+
+.comment-submit {
+    border: none;
+    cursor: pointer;
+    justify-self: start;
+    margin-top: 8px;
+}
+
+.comment-list {
+    display: grid;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.comment-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.comment-filter {
+    background: #172640;
+    color: #c2ccdc;
+    border: 1px solid #304361;
+    border-radius: 20px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.comment-filter span {
+    display: inline-grid;
+    min-width: 22px;
+    height: 22px;
+    place-items: center;
+    margin-left: 5px;
+    border-radius: 50%;
+    background: #263653;
+    font-size: 12px;
+}
+
+.comment-filter:hover,
+.comment-filter.active {
+    background: #087cf0;
+    border-color: #087cf0;
+    color: white;
+}
+
+.comment-filter.active span {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.comment-sentiment {
+    border-radius: 12px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.comment-sentiment.positive {
+    background: rgba(55, 199, 120, 0.16);
+    color: #63d49a;
+}
+
+.comment-sentiment.negative {
+    background: rgba(255, 107, 107, 0.16);
+    color: #ff8585;
+}
+
+.comment-sentiment.neutral {
+    background: rgba(137, 153, 178, 0.16);
+    color: #abb7c9;
+}
+
+.comment-item {
+    display: flex;
+    gap: 12px;
+    background: #0b1526;
+    border: 1px solid #263653;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.comment-avatar {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #087cf0;
+    font-weight: bold;
+}
+
+.comment-body {
+    min-width: 0;
+}
+
+.comment-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 7px;
+}
+
+.comment-meta time {
+    color: #8999b2;
+    font-size: 12px;
+}
+
+.comment-body p {
+    margin: 0;
+    color: #c2ccdc;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.no-comments {
+    color: #8999b2;
+    text-align: center;
+    padding: 18px 0 4px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #101a2d;
+    color: #8999b2;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .detail-container h1 {
+        font-size: 30px;
+    }
+}
